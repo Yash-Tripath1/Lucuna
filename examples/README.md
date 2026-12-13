@@ -1,11 +1,11 @@
-# Example output
+# Preview output
 
-`quick_aggregate.csv` is a smoke-test output from `configs/quick.json` (three seeds, 12 rounds). It demonstrates the CSV format only; it is not a research result.
+`pilot_preview_aggregate.csv` is illustrative output from `configs/pilot_preview.json` (three seeds, 12 rounds). It demonstrates the CSV format and does not support empirical conclusions.
 
 Regenerate it with:
 
 ```bash
-python -m lucuna run --config configs/quick.json --output results/quick --overwrite
+python -m lucuna run --config configs/pilot_preview.json --output results/pilot_preview --overwrite
 ```
 
-Then inspect `results/quick/aggregate.csv`.
+Then inspect `results/pilot_preview/aggregate.csv`.

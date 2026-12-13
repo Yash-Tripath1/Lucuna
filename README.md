@@ -1,57 +1,63 @@
 # Lucuna
 
-**Research question:** Under what conditions can peer copying, shared retrieval cues, and selective forgetting produce indistinguishable patterns of group recall, and what observations or interventions can distinguish among these mechanisms?
+**Version:** 0.1.0 | **Batch:** 01
 
-Lucuna is a small, reproducible Python simulation. It creates virtual people, gives them the same facts, and asks them to recall a few facts each round. Different runs use different rules: copying others, responding to the same hint, or forgetting related facts. The goal is to see when these rules produce similar group agreement—and what data could tell them apart.
+## Research question
 
-This is **Batch 01: the simulation foundation**. It does not claim a new psychological effect, identify a model from real data, or prove that the mechanisms are indistinguishable.
+Under what conditions can peer copying, shared retrieval cues, and selective forgetting produce indistinguishable patterns of group recall, and what observations or interventions can distinguish among these mechanisms?
 
-## Quick start
+## Overview
 
-Python 3.10+ is required. The simulation uses only the Python standard library; no `pip install` is needed to run it from this folder.
+Lucuna is a reproducible Python simulation of group recall agreement. Each virtual agent starts with the same fact set and recalls a fixed number of items each round. Conditions vary peer copying, shared retrieval cues, and selective forgetting. The project compares observable agreement patterns and identifies observations or interventions that may distinguish the mechanisms.
+
+This is **Batch 01: the simulation foundation**. It does not claim a new psychological effect, identify a model from human data, or establish that the mechanisms are indistinguishable.
+
+## Requirements and validation
+
+Python 3.10 or later is required. The simulation uses only the Python standard library. No runtime dependencies are required to run it from this directory.
 
 ```bash
 python -m lucuna --help
 python -m lucuna validate --config configs/pilot.json
-python -m lucuna run --config configs/quick.json --output results/quick
+python -m lucuna run --config configs/pilot_preview.json --output results/pilot_preview
 python -m unittest discover -s tests -v
 ```
 
-The quick run uses 20 agents, 24 facts, top-5 recall, 12 rounds, and seeds `1, 2, 3`. It writes CSV files and a JSON manifest to `results/quick/`.
+The preview configuration uses 20 agents, 24 facts, top-5 recall, 12 rounds, and seeds `1, 2, 3`. It writes CSV files and a JSON manifest to `results/pilot_preview/`.
 
-## The pilot
+## Pilot configuration
 
 ```bash
 python -m lucuna run --config configs/pilot.json --output results/pilot
 ```
 
-The default pilot is **20 agents × 24 facts × top-5 recall × 100 rounds × 20 seeds** across seven conditions. `recalls.csv` records full recall order and can be large (about 1.4 million rows at the default scale). To run the same pilot without that file:
+The default pilot uses **20 agents, 24 facts, top-5 recall, 100 rounds, and 20 seeds** across seven conditions. `recalls.csv` records full recall order and can be large (approximately 1.4 million rows at the default scale). To run the same pilot without that file:
 
 ```bash
-python -m lucuna run --config configs/pilot.json --output results/pilot-summary --no-recalls
+python -m lucuna run --config configs/pilot.json --output results/pilot_summary --no-recalls
 ```
 
-Try a few seeds first:
+To run a smaller seed set:
 
 ```bash
-python -m lucuna run --config configs/pilot.json --output results/three-seeds --seeds 1,2,3
+python -m lucuna run --config configs/pilot.json --output results/three_seeds --seeds 1,2,3
 ```
 
-## Conditions
+## Model conditions
 
 | Condition | Rule |
 | --- | --- |
-| `baseline` | Accessibility returns toward a fixed starting value; no model-specific effect. |
+| `baseline` | Accessibility returns toward a fixed starting value; no model-specific effect is applied. |
 | `random_forgetting` | Random facts lose accessibility independently of category or recall. |
-| `selective_decay` | A fixed category loses accessibility for everyone, without a recall trigger. |
+| `selective_decay` | A fixed category loses accessibility for all agents, without a recall trigger. |
 | `peer_copying` | Listeners directly boost facts recalled by the current speaker. |
-| `shared_cue` | Everyone receives the same cue, boosting the same subset of facts. |
-| `private_rif` | An agent's own recall suppresses related facts it did not recall. |
-| `social_rif` | A speaker's recall triggers covert retrieval in listeners; related, unmentioned facts can be suppressed. It does **not** directly boost or copy the speaker's facts. |
+| `shared_cue` | All agents receive the same cue, boosting a shared subset of facts. |
+| `private_rif` | An agent's own recall suppresses related facts that it did not recall. |
+| `social_rif` | A speaker's recall triggers covert retrieval in listeners; related, unmentioned facts can be suppressed. The model does not directly boost or copy the speaker's facts. |
 
-`private_rif` and `social_rif` are distinct toy implementations. `social_rif` is not defined as copying plus suppression. The simulation does not decide whether real-world RIF is caused by inhibition, blocking, or another mechanism.
+`private_rif` and `social_rif` are distinct computational implementations. `social_rif` is not defined as copying plus suppression. The simulation does not adjudicate among inhibition, blocking, or other explanations for retrieval-induced forgetting.
 
-With fixed tie order and zero retrieval noise, private RIF can be unobservable: it suppresses competitors that the agent was already not recalling. That is an intentional edge case, not a failed model.
+With fixed tie order and zero retrieval noise, private RIF can be unobservable because it suppresses competitors that the agent was already not recalling. This is an identifiability edge case under the default settings.
 
 ## Interventions
 
@@ -64,25 +70,27 @@ python -m lucuna run --config configs/interventions.json --output results/interv
 - `swap_cue`: switches the shared cue to another category.
 - `force_private_recall`: adds a fixed private practice set; only `private_rif` uses it. It does not replace public recall output.
 
-All interventions are explicit switches in the config. `none` is the comparison condition.
+All interventions are explicit configuration switches. `none` is the comparison condition.
 
 ## Outputs
 
-| File | What it contains |
+| File | Contents |
 | --- | --- |
 | `facts.csv` | Fact IDs, categories, starting strengths, and cue/probe membership. |
-| `rounds.csv` | Per-round agreement, chance baseline, diversity, speaker overlap, and intervention flags. |
-| `recalls.csv` | Full observed recall order plus latent `true_fact`; omitted with `--no-recalls`. |
-| `summary.csv` | One row per model/intervention/seed, including pre/post and final metrics. |
+| `rounds.csv` | Per-round agreement, chance baselines, diversity, speaker overlap, and intervention flags. |
+| `recalls.csv` | Observed recall order plus latent `true_fact`; omitted with `--no-recalls`. |
+| `summary.csv` | One row per model, intervention, and seed, including pre/post and final metrics. |
 | `aggregate.csv` | Means and sample standard deviations across seeds. |
-| `config.json` | Effective config, including any CLI overrides. |
-| `manifest.json` | Exact seeds, config/source hashes, Python version, timestamps, and row counts. |
+| `config.json` | Effective configuration, including command-line overrides. |
+| `manifest.json` | Exact seeds, configuration/source hashes, Python version, timestamps, and row counts. |
 
-`agreement_jaccard` is the mean pairwise Jaccard overlap. `chance_jaccard` is a seeded permutation null that preserves each agent's recall-set size and each item's observed popularity. `agreement_above_chance` is observed minus that conditional null. Because it conditions on observed popularity, complete consensus can make the null equal the observed value; that is expected. `uniform_chance_jaccard` is an exact baseline for independent uniform recall sets, and `agreement_above_uniform_chance` is observed minus that baseline. The permutation null is Monte Carlo; increase `null_permutations` and `null_swaps` for final analyses. `unique_facts` is the union of facts recalled by the group.
+`agreement_jaccard` is the mean pairwise Jaccard overlap. `chance_jaccard` is a seeded permutation null that preserves each agent's recall-set size and each item's observed popularity. `agreement_above_chance` is observed agreement minus that conditional null. Complete consensus can make the conditional null equal the observed value because it conditions on observed item popularity.
+
+`uniform_chance_jaccard` is an exact baseline for independent uniform recall sets. `agreement_above_uniform_chance` is observed agreement minus that baseline. The permutation null is Monte Carlo; increase `null_permutations` and `null_swaps` for final analyses. `unique_facts` is the union of facts recalled by the group.
 
 `retrieval_noise` changes latent ranking. `observation_noise` replaces some logged items with un-recalled items while preserving set size; it does not change internal updates. With observation noise enabled, `fact` is observed and `true_fact` is latent.
 
-## Project layout
+## Repository structure
 
 ```text
 lucuna/
@@ -95,43 +103,45 @@ lucuna/
   cli.py
 configs/
   pilot.json
-  quick.json
+  pilot_preview.json
   interventions.json
 tests/
 docs/
-  DESIGN.md
+  RESEARCH_DESIGN.md
 examples/
-  quick_aggregate.csv
+  pilot_preview_aggregate.csv
 scripts/
-  package.py
+  package_release.py
 ```
 
-## Batch 01 scope and next steps
+## Batch 01 scope and planned extensions
 
-Included: seven conditions, seeded runs, config validation, chance-corrected agreement, full recall order, intervention switches, summaries, manifests, tests, and CI.
+Included: seven conditions, seeded runs, configuration validation, agreement metrics, fixed-margin and uniform chance baselines, full recall order, intervention switches, summaries, manifests, tests, and continuous integration.
 
-Not included yet: model/parameter recovery, confusion matrices, held-out-seed classification, sensitivity sweeps across alternative rule forms, or published-data validation. Those belong in Batch 02 and should be evaluated separately from this simulation foundation.
+Deferred to Batch 02: model and parameter recovery, confusion matrices, held-out-seed classification, sensitivity analyses across alternative rule forms, and published-data validation.
 
-## Push to GitHub
+## Repository setup
 
-The ZIP contains the repository files at its top level (no `.git` folder). From your cloned `Lucuna` repository:
+The archive contains repository files at its top level and does not include Git metadata. Extract it into the cloned `Lucuna` repository and review the diff before committing.
 
 ```bash
-unzip /path/to/lucuna-batch-01.zip -d .
+unzip /path/to/Lucuna_Batch_01.zip -d .
 git status
 git add .
-git commit -m "Add Lucuna batch 01 simulation pilot"
+git commit -m "Add Lucuna Batch 01 simulation foundation"
 git push origin main
 ```
 
-The ZIP replaces the existing README with a clean UTF-8 version that preserves the project title and uses the question from your repository description. Review the diff before committing. The ZIP itself is not a Git commit and has not been pushed automatically.
+To recreate the archive:
 
-To recreate the ZIP later: `python scripts/package.py --output lucuna-batch-01.zip`.
+```bash
+python scripts/package_release.py --output Lucuna_Batch_01.zip
+```
 
-## Reproducibility and limits
+## Reproducibility and limitations
 
 - No external services or runtime dependencies are required.
-- Seeds, effective config, and source/config hashes are recorded locally in `manifest.json`.
-- The same seed is reused across conditions; separate RNG streams keep initialization, retrieval noise, observation noise, mechanism draws, and nulls from interfering with each other.
-- The rules are deliberately simple. They are not fitted to human data and should not be interpreted as evidence for a psychological mechanism.
-- Related work exists; this repository does not claim that the broad topic is unstudied. See `docs/DESIGN.md` for references and limitations.
+- Seeds, effective configuration, and source/configuration hashes are recorded locally in `manifest.json`.
+- The same seed is reused across conditions. Separate random streams isolate initialization, retrieval noise, observation noise, mechanism draws, and nulls.
+- The rules are deliberately simplified. They are not fitted to human data and should not be interpreted as evidence for a psychological mechanism.
+- Related work exists. This repository does not claim that the broad topic is unstudied. See `docs/RESEARCH_DESIGN.md` for references and limitations.

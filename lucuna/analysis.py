@@ -1,4 +1,4 @@
-"""Per-seed summaries and seed-level aggregation (not model recovery)."""
+"""Per-seed summaries and seed-level aggregation."""
 
 from __future__ import annotations
 

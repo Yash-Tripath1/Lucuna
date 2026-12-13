@@ -153,7 +153,7 @@ def run_experiment(config: Config, output: Path, *, config_path: Path, overwrite
         "finished_at_utc": datetime.now(timezone.utc).isoformat(),
         "row_counts": row_counts,
         "output_files": [name for name in OUTPUT_FILES if (output / name).exists() or name == "manifest.json"],
-        "note": "Toy simulation output. No human data or identifiability claim is implied.",
+        "note": "Simulation output only. No human data or identifiability claim is implied.",
     }
     write_json(output / "manifest.json", manifest)
     if not quiet:
@@ -189,7 +189,7 @@ def main(argv: list[str] | None = None) -> int:
             intervention_word = "intervention" if len(config.interventions) == 1 else "interventions"
             seed_word = "seed" if len(config.seeds) == 1 else "seeds"
             round_word = "round" if config.rounds == 1 else "rounds"
-            print(f"Valid: {config.name} — {len(config.models)} {model_word} × {len(config.interventions)} {intervention_word} × {len(config.seeds)} {seed_word} × {config.rounds} {round_word}")
+            print(f"Valid configuration: {config.name} | {len(config.models)} {model_word} × {len(config.interventions)} {intervention_word} × {len(config.seeds)} {seed_word} × {config.rounds} {round_word}")
             return 0
         config = config.with_overrides(
             seeds=args.seeds,

@@ -67,7 +67,7 @@ class CliTests(unittest.TestCase):
             write_config(path)
             with contextlib.redirect_stdout(io.StringIO()) as captured:
                 self.assertEqual(main(["validate", "--config", str(path)]), 0)
-            self.assertIn("Valid: test", captured.getvalue())
+            self.assertIn("Valid configuration: test", captured.getvalue())
 
 
 if __name__ == "__main__":
