@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lucuna"
+version = "0.1.0"
+description = "A seeded simulation of when group recall agreement can have different causes."
+readme = "README.md"
+requires-python = ">=3.10"
+
+[project.urls]
+Repository = "https://github.com/Yash-Tripath1/Lucuna"
+
+[project.scripts]
+lucuna = "lucuna.cli:main"
+
+[tool.setuptools]
+packages = ["lucuna"]
