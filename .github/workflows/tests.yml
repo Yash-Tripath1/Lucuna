@@ -23,3 +23,5 @@ jobs:
         run: python -m lucuna validate --config configs/pilot.json
       - name: Preview configuration validation
         run: python -m lucuna run --config configs/pilot_preview.json --output results/ci_validation --no-recalls --quiet
+      - name: Recovery preview validation
+        run: python -m lucuna recover --config configs/recovery_preview.json --output results/recovery_ci --mode both --quiet

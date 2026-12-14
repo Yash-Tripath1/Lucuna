@@ -1,0 +1,108 @@
+{
+  "interventions": [
+    "none",
+    "mute_communication",
+    "remove_cue",
+    "swap_cue",
+    "force_private_recall"
+  ],
+  "models": [
+    "baseline",
+    "random_forgetting",
+    "selective_decay",
+    "peer_copying",
+    "shared_cue",
+    "private_rif",
+    "social_rif"
+  ],
+  "name": "model_and_parameter_recovery",
+  "noise_levels": [
+    0.0,
+    0.15
+  ],
+  "observation_sets": [
+    "agreement_endpoint",
+    "agreement_trajectory",
+    "agreement_diversity",
+    "recall_order",
+    "full_recall_sequence",
+    "interventions"
+  ],
+  "parameter_grid": [
+    {
+      "model": "peer_copying",
+      "parameter": "copy_strength",
+      "values": [
+        0.05,
+        0.15,
+        0.3
+      ]
+    },
+    {
+      "model": "shared_cue",
+      "parameter": "cue_strength",
+      "values": [
+        0.05,
+        0.15,
+        0.3
+      ]
+    },
+    {
+      "model": "private_rif",
+      "parameter": "rif_strength",
+      "values": [
+        0.05,
+        0.15,
+        0.3
+      ]
+    },
+    {
+      "model": "social_rif",
+      "parameter": "co_retrieval_probability",
+      "values": [
+        0.25,
+        0.5,
+        0.75
+      ]
+    }
+  ],
+  "parameter_observation_sets": [
+    "agreement_endpoint",
+    "agreement_trajectory",
+    "agreement_diversity",
+    "recall_order",
+    "full_recall_sequence",
+    "interventions"
+  ],
+  "sequence_k": 3,
+  "simulation_config": "pilot.json",
+  "simulation_overrides": {
+    "null_permutations": 0,
+    "record_recalls": true
+  },
+  "test_seeds": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "tie_tolerance": 1e-09,
+  "train_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ]
+}

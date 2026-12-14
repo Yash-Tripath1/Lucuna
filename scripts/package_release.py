@@ -24,7 +24,7 @@ def include(path: Path) -> bool:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Package Lucuna source files without caches or outputs.")
-    parser.add_argument("--output", type=Path, default=Path("Lucuna_Batch_01.zip"))
+    parser.add_argument("--output", type=Path, default=Path("Lucuna_Batch_02.zip"))
     args = parser.parse_args()
     output = args.output if args.output.is_absolute() else ROOT / args.output
     output.parent.mkdir(parents=True, exist_ok=True)

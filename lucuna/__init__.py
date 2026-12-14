@@ -3,7 +3,7 @@
 from .config import Config, INTERVENTIONS, MODELS
 from .simulation import Fact, RecallEvent, RoundMetrics, RunResult, Simulator, simulate
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "Config",

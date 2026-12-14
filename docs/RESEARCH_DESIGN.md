@@ -1,6 +1,6 @@
 # Lucuna Research Design
 
-**Version:** 0.1.0 | **Batch:** 01
+**Version:** 0.2.0 | **Batches:** 01 and 02
 
 ## Research question
 
@@ -8,7 +8,7 @@ Under what conditions can peer copying, shared retrieval cues, and selective for
 
 ## Scope
 
-This batch implements a transparent computational simulation. It does not fit human data, estimate model identifiability, or establish novelty. The planned research result is model and parameter recovery across observation sets, rather than a claim that one mechanism is universally true.
+Batch 01 implements a transparent computational simulation. Batch 02 adds held-out model and parameter recovery across observation sets. This work does not fit human data or establish novelty. The recovery result is conditional on the selected classifier, feature sets, parameter ranges, and seeds; it is not a claim that one mechanism is universally true.
 
 ## State and recall
 
@@ -79,7 +79,8 @@ Jaccard(A,B) = |A ∩ B| / |A ∪ B|
 - `retrieval_noise` perturbs latent ranking and can affect state and future recall.
 - `observation_noise` replaces some logged items with facts outside the true recalled set, preserving set size and uniqueness. It does not affect internal updates or peer messages.
 - `recalls.csv` stores `fact` (observed) and `true_fact` (latent). Metrics use observed recall; `true_agreement_jaccard` is provided for diagnostics.
-- The current batch does not classify models or recover parameters. Batch 02 should compare observation sets, held-out seeds, uncertainty, and alternative rule forms.
+- Batch 02 classifies models and selected parameter-grid values using held-out seeds, confusion matrices, and sensitivity to observation noise. See `BATCH_02_ANALYSIS_PROTOCOL.md` for feature definitions and interpretation limits.
+- Alternative rule-form sensitivity and published-data validation remain separate follow-up work.
 
 ## Reproducibility
 

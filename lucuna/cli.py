@@ -17,6 +17,8 @@ from typing import Any
 from . import __version__
 from .analysis import AGGREGATE_FIELDS, SUMMARY_FIELDS, aggregate_summaries, summarize_run
 from .config import Config, INTERVENTIONS
+from .recovery_config import RecoveryConfig
+from .recovery_output import run_recovery
 from .simulation import RecallEvent, RoundMetrics, category_items, make_facts, simulate
 
 OUTPUT_FILES = ("facts.csv", "rounds.csv", "recalls.csv", "summary.csv", "aggregate.csv", "config.json", "manifest.json")
@@ -176,6 +178,14 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--quiet", action="store_true", help="Suppress progress messages.")
     validate = subparsers.add_parser("validate", help="Validate a JSON config without running it.")
     validate.add_argument("--config", type=Path, default=Path("configs/pilot.json"))
+    recovery = subparsers.add_parser("recover", help="Run held-out model and parameter recovery.")
+    recovery.add_argument("--config", type=Path, default=Path("configs/recovery.json"), help="Recovery JSON config path.")
+    recovery.add_argument("--output", type=Path, default=Path("results/recovery"), help="Recovery output directory.")
+    recovery.add_argument("--mode", choices=("both", "models", "parameters"), default="both", help="Analysis mode (default: both).")
+    recovery.add_argument("--overwrite", action="store_true", help="Replace known recovery output files.")
+    recovery.add_argument("--quiet", action="store_true", help="Suppress progress messages.")
+    validate_recovery = subparsers.add_parser("validate-recovery", help="Validate a recovery JSON config without running it.")
+    validate_recovery.add_argument("--config", type=Path, default=Path("configs/recovery.json"))
     return parser
 
 
@@ -183,6 +193,14 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     try:
+        if args.command in ("recover", "validate-recovery"):
+            recovery_config = RecoveryConfig.from_json(args.config)
+            if args.command == "validate-recovery":
+                simulation_config = recovery_config.resolve_simulation_config(args.config)
+                print(f"Valid recovery configuration: {recovery_config.name} | {len(recovery_config.models)} models | {len(recovery_config.train_seeds)} train seeds | {len(recovery_config.test_seeds)} test seeds | {simulation_config.rounds} rounds")
+                return 0
+            run_recovery(recovery_config, args.config, args.output, mode=args.mode, overwrite=args.overwrite, quiet=args.quiet)
+            return 0
         config = Config.from_json(args.config)
         if args.command == "validate":
             model_word = "model" if len(config.models) == 1 else "models"

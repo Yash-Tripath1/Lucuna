@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lucuna Beginner Research Guide</title>
+  <style>
+    @page { size: A4; margin: 13mm 14mm 14mm; }
+    :root {
+      --navy: #14213d;
+      --teal: #087e8b;
+      --teal-dark: #06616b;
+      --teal-light: #e8f6f6;
+      --ink: #172033;
+      --muted: #52606d;
+      --line: #d9e2ec;
+      --paper: #f4f6f8;
+      --amber: #b45309;
+      --amber-light: #fff4e5;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "DejaVu Sans", Arial, sans-serif;
+      color: var(--ink);
+      background: #ffffff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      font-size: 10.5pt;
+      line-height: 1.48;
+    }
+    .page {
+      width: 182mm;
+      height: 266mm;
+      position: relative;
+      page-break-after: always;
+      break-after: page;
+      overflow: hidden;
+    }
+    .page:last-of-type { page-break-after: auto; break-after: auto; }
+    .topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 3mm;
+      margin-bottom: 7mm;
+      color: var(--muted);
+      font-size: 8pt;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .brand { color: var(--navy); font-weight: 700; letter-spacing: 0.14em; }
+    .eyebrow { color: var(--teal); font-weight: 700; letter-spacing: 0.12em; font-size: 8.5pt; text-transform: uppercase; margin-bottom: 2mm; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-size: 28pt; line-height: 1.12; letter-spacing: -0.025em; color: var(--navy); margin-bottom: 5mm; }
+    h2 { font-size: 21pt; line-height: 1.18; letter-spacing: -0.02em; color: var(--navy); margin-bottom: 4mm; }
+    h3 { font-size: 12pt; line-height: 1.25; color: var(--navy); margin-bottom: 2mm; }
+    p { margin-bottom: 3.5mm; }
+    .lead { font-size: 12pt; line-height: 1.5; color: var(--muted); }
+    .muted { color: var(--muted); }
+    .small { font-size: 9pt; line-height: 1.45; }
+    .tiny { font-size: 8pt; line-height: 1.4; }
+    .box { padding: 4mm; border-radius: 2.5mm; margin: 4mm 0; background: var(--paper); border: 1px solid var(--line); }
+    .box.teal { background: var(--teal-light); border-color: #bfe4e7; border-left: 3px solid var(--teal); }
+    .box.dark { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+    .box.dark h3 { color: #ffffff; }
+    .box.warning { background: var(--amber-light); border-color: #f4d4a4; border-left: 3px solid var(--amber); }
+    .box p:last-child { margin-bottom: 0; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3.5mm; }
+    .card { border: 1px solid var(--line); border-radius: 2.5mm; padding: 4mm; background: #ffffff; }
+    .card h3 { margin-bottom: 2mm; }
+    .card p { margin-bottom: 0; }
+    .tag { display: inline-block; font-size: 8pt; font-weight: 700; letter-spacing: 0.06em; color: var(--teal-dark); background: var(--teal-light); padding: 1.3mm 2.5mm; border-radius: 2mm; }
+    .steps { counter-reset: step; margin: 3mm 0 0; padding: 0; list-style: none; }
+    .steps li { counter-increment: step; display: grid; grid-template-columns: 8mm 1fr; gap: 3mm; margin: 3.5mm 0; }
+    .steps li::before { content: counter(step); width: 7mm; height: 7mm; border-radius: 50%; background: var(--teal); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 9pt; }
+    .steps strong { color: var(--navy); }
+    table { width: 100%; border-collapse: collapse; margin: 3mm 0 4mm; font-size: 9.5pt; }
+    th { text-align: left; background: var(--navy); color: #ffffff; padding: 3mm; font-size: 8.5pt; letter-spacing: 0.04em; }
+    td { padding: 3mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.7pt; color: var(--teal-dark); }
+    .footer { position: absolute; bottom: 0; left: 0; right: 0; border-top: 1px solid var(--line); padding-top: 2.5mm; display: flex; justify-content: space-between; color: var(--muted); font-size: 8pt; }
+    .diagram { width: 100%; height: 65mm; margin: 3mm 0 4mm; }
+    .metric-value { font-size: 25pt; font-weight: 700; line-height: 1; color: var(--teal-dark); margin-bottom: 2mm; }
+    .equation { font-size: 12pt; font-weight: 700; color: var(--navy); background: var(--paper); border: 1px solid var(--line); border-radius: 2mm; padding: 3mm; text-align: center; }
+    .glossary { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm 5mm; }
+    .glossary div { border-bottom: 1px solid var(--line); padding-bottom: 2.5mm; }
+    .glossary strong { display: block; color: var(--navy); margin-bottom: 1mm; }
+    .refs { font-size: 8.5pt; color: var(--muted); line-height: 1.4; }
+    .refs p { margin-bottom: 2mm; }
+    .spacer { height: 3mm; }
+    .cover-title { margin-top: 10mm; }
+    .cover-title h1 { font-size: 34pt; max-width: 155mm; }
+    .cover-title .lead { max-width: 155mm; }
+    .cover-meta { margin-top: 6mm; display: flex; gap: 3mm; flex-wrap: wrap; }
+    .pill { border: 1px solid var(--line); border-radius: 20px; padding: 1.5mm 3mm; color: var(--muted); font-size: 8.5pt; }
+    .question { margin-top: 6mm; }
+    .question p { font-size: 11.5pt; color: #ffffff; }
+    .reading-path { margin-top: 5mm; }
+    .compact p { margin-bottom: 2.5mm; }
+    .no-break { break-inside: avoid; page-break-inside: avoid; }
+    @media screen { body { background: #e8edf2; padding: 10mm; } .page { background: white; margin: 0 auto 10mm; padding: 0; box-shadow: 0 2px 16px rgba(20,33,61,.12); } }
+  </style>
+</head>
+<body>
+  <section class="page">
+    <div class="topline"><span class="brand">LUCUNA</span><span>Beginner research guide</span></div>
+    <div class="cover-title">
+      <div class="eyebrow">Research orientation</div>
+      <h1>Why do groups remember the same things?</h1>
+      <p class="lead">A beginner's guide to the question, the simulation, and what its outputs can tell us.</p>
+      <div class="cover-meta"><span class="pill">Batches 01 and 02</span><span class="pill">Computational simulation</span><span class="pill">Version 1.1</span></div>
+    </div>
+    <div class="box dark question">
+      <h3>Research question</h3>
+      <p>Under what conditions can peer copying, shared retrieval cues, and selective forgetting produce indistinguishable patterns of group recall, and what observations or interventions can distinguish among these mechanisms?</p>
+    </div>
+    <div class="grid-3 reading-path">
+      <div class="card"><span class="tag">01</span><h3>The question</h3><p>Why can different causes produce the same visible agreement?</p></div>
+      <div class="card"><span class="tag">02</span><h3>The simulation</h3><p>How virtual agents recall facts under different rules.</p></div>
+      <div class="card"><span class="tag">03</span><h3>The interpretation</h3><p>What the outputs can and cannot tell us.</p></div>
+    </div>
+    <div class="box teal">
+      <h3>Current stage</h3>
+      <p>Batch 01 provides the simulation foundation. Batch 02 tests model recovery using held-out seeds. No human data are analyzed.</p>
+    </div>
+    <p class="small muted">Reading path: start with pages 1 to 3. Pages 4 to 6 explain the models and measurements. Pages 7 to 9 explain outputs, next steps, and key terms.</p>
+    <div class="footer"><span>Lucuna | Beginner Research Guide</span><span>01 / 09</span></div>
+  </section>
+
+  <section class="page">
+    <div class="topline"><span class="brand">LUCUNA</span><span>Core idea</span></div>
+    <div class="eyebrow">01 / The problem</div>
+    <h2>The same outcome can have different causes</h2>
+    <p>Imagine six facts: apple, banana, orange, carrot, potato, and onion. Three virtual agents end up recalling only the fruit facts: apple, banana, and orange.</p>
+    <svg class="diagram" viewBox="0 0 700 250" role="img" aria-label="Copying, shared cue, and selective forgetting can lead to the same recalled facts">
+      <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#087e8b"/></marker></defs>
+      <rect x="12" y="12" width="220" height="60" rx="10" fill="#f4f6f8" stroke="#d9e2ec"/>
+      <text x="28" y="37" font-family="DejaVu Sans" font-size="16" font-weight="700" fill="#14213d">Peer copying</text>
+      <text x="28" y="57" font-family="DejaVu Sans" font-size="12" fill="#52606d">Others repeat the speaker.</text>
+      <rect x="12" y="94" width="220" height="60" rx="10" fill="#f4f6f8" stroke="#d9e2ec"/>
+      <text x="28" y="119" font-family="DejaVu Sans" font-size="16" font-weight="700" fill="#14213d">Shared cue</text>
+      <text x="28" y="139" font-family="DejaVu Sans" font-size="12" fill="#52606d">Everyone receives the hint: fruit.</text>
+      <rect x="12" y="176" width="220" height="60" rx="10" fill="#f4f6f8" stroke="#d9e2ec"/>
+      <text x="28" y="201" font-family="DejaVu Sans" font-size="16" font-weight="700" fill="#14213d">Selective forgetting</text>
+      <text x="28" y="221" font-family="DejaVu Sans" font-size="12" fill="#52606d">Vegetable facts become harder.</text>
+      <path d="M232 42 L320 125" fill="none" stroke="#087e8b" stroke-width="2.5" marker-end="url(#arrow)"/>
+      <path d="M232 124 L320 124" fill="none" stroke="#087e8b" stroke-width="2.5" marker-end="url(#arrow)"/>
+      <path d="M232 206 L320 125" fill="none" stroke="#087e8b" stroke-width="2.5" marker-end="url(#arrow)"/>
+      <rect x="330" y="68" width="355" height="112" rx="12" fill="#e8f6f6" stroke="#087e8b" stroke-width="2"/>
+      <text x="350" y="100" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#087e8b">SAME OBSERVED RECALL</text>
+      <text x="350" y="132" font-family="DejaVu Sans" font-size="21" font-weight="700" fill="#14213d">Apple, Banana, Orange</text>
+      <text x="350" y="158" font-family="DejaVu Sans" font-size="12" fill="#52606d">The cause is not visible from the list alone.</text>
+    </svg>
+    <div class="grid-3">
+      <div class="card"><h3>Copying</h3><p>A speaker's recall directly increases the accessibility of those facts for listeners.</p></div>
+      <div class="card"><h3>Shared cue</h3><p>An external hint boosts the same facts for everyone, without peer copying.</p></div>
+      <div class="card"><h3>Forgetting</h3><p>Some facts become harder to recall, leaving a smaller shared set.</p></div>
+    </div>
+    <div class="box teal"><h3>Why this matters</h3><p>Agreement is observable. The cause is hidden. The project asks when richer observations or interventions can separate these explanations.</p></div>
+    <p class="small muted">This is an illustrative example, not a result from the simulation or from human participants.</p>
+    <div class="footer"><span>Lucuna | Beginner Research Guide</span><span>02 / 09</span></div>
+  </section>
+
+  <section class="page">
+    <div class="topline"><span class="brand">LUCUNA</span><span>Simulation mechanics</span></div>
+    <div class="eyebrow">02 / How it runs</div>
+    <h2>How the simulation works</h2>
+    <p>The simulation creates virtual agents and gives them a simple memory rule. It is a controlled model, not a simulation of every detail of human cognition.</p>
+    <table>
+      <thead><tr><th>Setting</th><th>Default pilot value</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Agents</td><td>20</td><td>Virtual participants.</td></tr>
+        <tr><td>Facts</td><td>24</td><td>Items the agents can recall.</td></tr>
+        <tr><td>Categories</td><td>4</td><td>Groups of related facts.</td></tr>
+        <tr><td>Recall size</td><td>5</td><td>Each agent recalls its five highest-scoring facts.</td></tr>
+        <tr><td>Rounds</td><td>100</td><td>Repeated recall and update steps.</td></tr>
+        <tr><td>Seeds</td><td>20</td><td>Repeatable random runs for comparison.</td></tr>
+      </tbody>
+    </table>
+    <h3>One round, in order</h3>
+    <ol class="steps">
+      <li><div><strong>Start with accessibility scores.</strong> A higher score means a fact is easier to recall.</div></li>
+      <li><div><strong>Apply the condition.</strong> A cue may boost facts, or a speaker may influence listeners.</div></li>
+      <li><div><strong>Recall the top five facts.</strong> Each agent produces a ranked list.</div></li>
+      <li><div><strong>Record and repeat.</strong> The model logs the recall and carries state into the next round.</div></li>
+    </ol>
+    <div class="box teal"><h3>What is a seed?</h3><p>A seed is a number that makes random choices repeatable. Seed 1 gives the same run each time when the code and configuration are unchanged. Twenty seeds test variation across runs; they are not twenty human participants.</p></div>
+    <p class="small muted">These numbers are pilot settings. They are not claims about real group size, memory capacity, or human behavior.</p>
+    <div class="footer"><span>Lucuna | Beginner Research Guide</span><span>03 / 09</span></div>
+  </section>
+
+  <section class="page">
+    <div class="topline"><span class="brand">LUCUNA</span><span>Model conditions</span></div>
+    <div class="eyebrow">03 / The rules being compared</div>
+    <h2>Seven conditions, in plain English</h2>
+    <table>
+      <thead><tr><th>Condition</th><th>Plain-language rule</th><th>What it tests</th></tr></thead>
+      <tbody>
+        <tr><td><code>baseline</code></td><td>Scores return toward their starting values.</td><td>A reference condition with no model-specific effect.</td></tr>
+        <tr><td><code>random_forgetting</code></td><td>Random facts become harder to recall.</td><td>Whether random loss can resemble selective loss.</td></tr>
+        <tr><td><code>selective_decay</code></td><td>One fixed category becomes harder for everyone.</td><td>Shared forgetting without a recall trigger.</td></tr>
+        <tr><td><code>peer_copying</code></td><td>Listeners boost facts recalled by the speaker.</td><td>Direct social adoption.</td></tr>
+        <tr><td><code>shared_cue</code></td><td>Everyone receives the same hint.</td><td>Agreement from a common external cue.</td></tr>
+        <tr><td><code>private_rif</code></td><td>An agent's own recall suppresses related facts it did not recall.</td><td>Selective forgetting triggered by private retrieval.</td></tr>
+        <tr><td><code>social_rif</code></td><td>A speaker triggers listeners to retrieve along; related unmentioned facts can be suppressed.</td><td>Socially triggered forgetting without direct copying.</td></tr>
+      </tbody>
+    </table>
+    <div class="box teal"><h3>Private RIF is not social RIF</h3><p><strong>RIF</strong> means retrieval-induced forgetting. In private RIF, an agent's own recall triggers suppression. In social RIF, a speaker's recall can trigger covert retrieval in listeners. The listener does not have to copy the speaker's answer. Social RIF is often called socially shared retrieval-induced forgetting, or SSRIF.</p></div>
+    <div class="box warning"><h3>Important limitation</h3><p>These are computational conditions. The simulation does not decide whether real RIF is caused by inhibition, blocking, or another mechanism. With fixed tie order and no retrieval noise, private RIF can suppress facts that were already not recalled, so it may not change visible recall.</p></div>
+    <div class="footer"><span>Lucuna | Beginner Research Guide</span><span>04 / 09</span></div>
+  </section>
+
+  <section class="page">
+    <div class="topline"><span class="brand">LUCUNA</span><span>Measurements</span></div>
+    <div class="eyebrow">04 / What is observed</div>
+    <h2>What we measure</h2>
+    <div class="grid-3">
+      <div class="card"><h3>Agreement</h3><p>How much do agents recall the same facts?</p></div>
+      <div class="card"><h3>Diversity</h3><p>How many different facts does the group recall in total?</p></div>
+      <div class="card"><h3>Recall order</h3><p>Which facts are recalled first, second, and so on?</p></div>
+    </div>
+    <h3 style="margin-top:5mm;">Agreement: a simple example</h3>
+    <p>Agent A recalls apple, banana, and orange. Agent B recalls banana, orange, and carrot.</p>
+    <div class="grid-2">
+      <div class="box"><p><strong>Shared facts:</strong> banana, orange</p><p><strong>All facts across both agents:</strong> apple, banana, orange, carrot</p></div>
+      <div class="box"><div class="metric-value">0.50</div><p class="small">Jaccard agreement = 2 shared facts / 4 total facts.</p></div>
+    </div>
+    <div class="equation">Jaccard = shared facts / all distinct facts</div>
+    <h3 style="margin-top:5mm;">Chance baselines</h3>
+    <p><strong>Uniform baseline:</strong> expected overlap if agents independently recall fixed-size sets from all facts.</p>
+    <p><strong>Conditional permutation baseline:</strong> expected overlap while preserving each agent's recall-set size and each fact's observed popularity.</p>
+    <div class="box warning"><h3>Why two baselines?</h3><p>If every agent recalls the same set, the conditional baseline can equal the observed agreement because it preserves that popularity. Raw agreement and the uniform baseline remain useful.</p></div>
+    <p class="small muted">Agreement alone does not identify the cause. Recall order and intervention responses may provide additional evidence.</p>
+    <div class="footer"><span>Lucuna | Beginner Research Guide</span><span>05 / 09</span></div>
+  </section>
+
+  <section class="page">
+    <div class="topline"><span class="brand">LUCUNA</span><span>Interventions</span></div>
+    <div class="eyebrow">05 / Controlled switches</div>
+    <h2>Interventions: changing one pathway</h2>
+    <p>An intervention is a controlled switch in the simulation. It changes one pathway so we can observe whether the group recall pattern changes.</p>
+    <table>
+      <thead><tr><th>Intervention</th><th>What changes</th><th>Why it is useful</th></tr></thead>
+      <tbody>
+        <tr><td><code>mute_communication</code></td><td>Stops peer copying and social co-retrieval updates.</td><td>Tests whether communication drives the pattern.</td></tr>
+        <tr><td><code>remove_cue</code></td><td>Stops further shared-cue boosts.</td><td>Tests whether a common cue is responsible.</td></tr>
+        <tr><td><code>swap_cue</code></td><td>Moves the cue to another category.</td><td>Tests whether recall follows the cue.</td></tr>
+        <tr><td><code>force_private_recall</code></td><td>Adds a fixed private practice set.</td><td>Tests whether private retrieval triggers selective forgetting.</td></tr>
+      </tbody>
+    </table>
+    <svg class="diagram" style="height:35mm;" viewBox="0 0 700 130" role="img" aria-label="Example intervention timeline">
+      <rect x="10" y="38" width="230" height="48" rx="8" fill="#f4f6f8" stroke="#d9e2ec"/>
+      <text x="28" y="68" font-family="DejaVu Sans" font-size="15" fill="#14213d">Rounds 1 to 50: normal run</text>
+      <rect x="260" y="38" width="160" height="48" rx="8" fill="#e8f6f6" stroke="#087e8b" stroke-width="2"/>
+      <text x="278" y="68" font-family="DejaVu Sans" font-size="15" font-weight="700" fill="#087e8b">Round 51: switch</text>
+      <rect x="440" y="38" width="250" height="48" rx="8" fill="#f4f6f8" stroke="#d9e2ec"/>
+      <text x="458" y="68" font-family="DejaVu Sans" font-size="15" fill="#14213d">Rounds 51 to 100: observe</text>
+      <path d="M240 62 H258 M420 62 H438" stroke="#087e8b" stroke-width="3"/>
+    </svg>
+    <div class="box teal"><h3>Why interventions matter</h3><p>Two models can look similar in a normal run but respond differently when a pathway is removed or changed. That difference can help distinguish them.</p></div>
+    <div class="box warning"><h3>Interpretation caution</h3><p>No response does not prove two models are identical. The intervention may be too weak, the observation may be too coarse, or the effect may appear only in recall order.</p></div>
+    <div class="footer"><span>Lucuna | Beginner Research Guide</span><span>06 / 09</span></div>
+  </section>
+
+  <section class="page">
+    <div class="topline"><span class="brand">LUCUNA</span><span>Output files</span></div>
+    <div class="eyebrow">06 / Reading the results</div>
+    <h2>How to read the output files</h2>
+    <p>The simulation writes plain CSV and JSON files. You do not need to read the code to inspect the outputs.</p>
+    <table>
+      <thead><tr><th>File</th><th>What it contains</th><th>When to use it</th></tr></thead>
+      <tbody>
+        <tr><td><code>facts.csv</code></td><td>Fact IDs, categories, starting strengths, and cue membership.</td><td>To understand the fact structure.</td></tr>
+        <tr><td><code>rounds.csv</code></td><td>Agreement, diversity, and intervention flags for each round.</td><td>To inspect trajectories over time.</td></tr>
+        <tr><td><code>recalls.csv</code></td><td>Each agent's ranked recall list, plus latent true recall.</td><td>To inspect order and item-level detail.</td></tr>
+        <tr><td><code>summary.csv</code></td><td>One row per model, intervention, and seed.</td><td>To compare runs and pre/post changes.</td></tr>
+        <tr><td><code>aggregate.csv</code></td><td>Means and standard deviations across seeds.</td><td>To get an overview of each condition.</td></tr>
+        <tr><td><code>manifest.json</code></td><td>Seeds, configuration hash, source hash, and row counts.</td><td>To verify exactly what was run.</td></tr>
+      </tbody>
+    </table>
+    <div class="box teal"><h3>Suggested reading order</h3><p>Start with <code>aggregate.csv</code> for the overview. Then inspect <code>rounds.csv</code> for changes over time. Use <code>recalls.csv</code> when you need item-level or recall-order detail.</p></div>
+    <div class="box"><h3>Example interpretation</h3><p>If two conditions end with similar agreement but differ in recall order or intervention response, the final agreement score alone is not enough to distinguish them.</p></div>
+    <p class="small muted">A seed summary is a simulation run, not a human participant. Aggregate output describes variation across seeds, not a psychological sample.</p>
+    <div class="footer"><span>Lucuna | Beginner Research Guide</span><span>07 / 09</span></div>
+  </section>
+
+  <section class="page">
+    <div class="topline"><span class="brand">LUCUNA</span><span>Research status</span></div>
+    <div class="eyebrow">07 / What comes next</div>
+    <h2>What exists now and what is still planned</h2>
+    <div class="grid-2">
+      <div class="card"><h3>Batch 01: implemented</h3><p>Seven conditions, seeded runs, interventions, metrics, recall-order output, configuration validation, manifests, tests, and automated checks.</p></div>
+      <div class="card"><h3>Batch 02: recovery pipeline</h3><p>Model and parameter recovery, confusion matrices, held-out seeds, observation noise, and intervention comparisons are implemented.</p></div>
+    </div>
+    <h3 style="margin-top:5mm;">What model recovery means</h3>
+    <ol class="steps">
+      <li><div>Generate data from a known model.</div></li>
+      <li><div>Hide the model label.</div></li>
+      <li><div>Try to infer the model from a chosen observation set.</div></li>
+      <li><div>Compare the true label with the inferred label.</div></li>
+    </ol>
+    <div class="box teal"><h3>What a confusion matrix shows</h3><p>A confusion matrix records which true models are correctly identified and which are mistaken for other models. Frequent confusion between copying and social RIF would show that those models can look similar under the tested observations.</p></div>
+    <div class="box warning"><h3>What would count as a research finding?</h3><p>A defensible result would state which models can or cannot be distinguished under specific settings and observation sets. It would not claim that the mechanisms are universally indistinguishable in humans.</p></div>
+    <p class="small muted">Current status: no human data have been analyzed. Recovery outputs are exploratory and conditional on the selected classifier and parameter grid. Alternative rule-form sensitivity and published-data validation remain separate follow-up work.</p>
+    <div class="footer"><span>Lucuna | Beginner Research Guide</span><span>08 / 09</span></div>
+  </section>
+
+  <section class="page">
+    <div class="topline"><span class="brand">LUCUNA</span><span>Glossary and summary</span></div>
+    <div class="eyebrow">08 / Key terms</div>
+    <h2>Glossary and a one-minute explanation</h2>
+    <div class="glossary">
+      <div><strong>Agent</strong><span>A virtual participant in the simulation.</span></div>
+      <div><strong>Accessibility</strong><span>A score indicating how easy a fact is to recall.</span></div>
+      <div><strong>Recall set</strong><span>The facts an agent reports in a round.</span></div>
+      <div><strong>Category</strong><span>A group of related facts.</span></div>
+      <div><strong>Seed</strong><span>A number that makes random choices repeatable.</span></div>
+      <div><strong>Intervention</strong><span>A controlled change to one pathway.</span></div>
+      <div><strong>RIF</strong><span>Retrieval-induced forgetting: related facts can become harder after selective retrieval.</span></div>
+      <div><strong>Social RIF</strong><span>Socially triggered retrieval and forgetting, not necessarily copying.</span></div>
+      <div><strong>Identifiability</strong><span>Whether observations can distinguish competing mechanisms.</span></div>
+      <div><strong>Confusion matrix</strong><span>A table comparing true model labels with inferred labels.</span></div>
+    </div>
+    <div class="box dark"><h3>One-minute explanation</h3><p>Lucuna asks why people in a group can end up remembering the same things. They might copy each other, receive the same cues, or forget similar details. The simulation tests when these explanations produce similar patterns and which observations or interventions can tell them apart.</p></div>
+    <h3>Further reading</h3>
+    <div class="refs">
+      <p>Anderson, M. C., Bjork, R. A., &amp; Bjork, E. L. (1994). Retrieval-induced forgetting. Original RIF paradigm.</p>
+      <p>Coman, A., &amp; Hirst, W. (2015). Socially shared retrieval-induced forgetting and concurrent retrieval. <span>pubmed.ncbi.nlm.nih.gov/25938179/</span></p>
+      <p>Abel, M., &amp; Bäuml, K. H. T. (2020). Within-individual and socially shared retrieval-induced forgetting. <span>pubmed.ncbi.nlm.nih.gov/31286453/</span></p>
+    </div>
+    <div class="footer"><span>Lucuna | Beginner Research Guide</span><span>09 / 09</span></div>
+  </section>
+</body>
+</html>

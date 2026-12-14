@@ -1,0 +1,136 @@
+{
+  "classifier": {
+    "full_recall_sequence": "class_conditional_nearest_neighbor",
+    "numeric": "nearest_centroid",
+    "sequence_k": 3,
+    "tie_tolerance": 1e-09
+  },
+  "config_file": "configs/recovery.json",
+  "config_sha256": "932e98c505893fe56d30ce78ccb85067ea054412f64f9f93b1d186ac22a82192",
+  "finished_at_utc": "2026-12-14T14:22:47.760868+00:00",
+  "interventions": [
+    "none",
+    "mute_communication",
+    "remove_cue",
+    "swap_cue",
+    "force_private_recall"
+  ],
+  "mode": "both",
+  "models": [
+    "baseline",
+    "random_forgetting",
+    "selective_decay",
+    "peer_copying",
+    "shared_cue",
+    "private_rif",
+    "social_rif"
+  ],
+  "noise_levels": [
+    0.0,
+    0.15
+  ],
+  "note": "Exploratory simulation-based recovery. No human-data inference is made.",
+  "observation_sets": [
+    "agreement_endpoint",
+    "agreement_trajectory",
+    "agreement_diversity",
+    "recall_order",
+    "full_recall_sequence",
+    "interventions"
+  ],
+  "output_files": [
+    "model_recovery_summary.csv",
+    "model_predictions.csv",
+    "confusion_matrices.csv",
+    "model_pair_distances.csv",
+    "intervention_effects.csv",
+    "intervention_effect_summary.csv",
+    "parameter_recovery_summary.csv",
+    "parameter_predictions.csv",
+    "parameter_confusion_matrices.csv",
+    "feature_names.json",
+    "recovery_config.json",
+    "simulation_config.json",
+    "model_recovery_report.html"
+  ],
+  "parameter_grid": [
+    {
+      "model": "peer_copying",
+      "parameter": "copy_strength",
+      "values": [
+        0.05,
+        0.15,
+        0.3
+      ]
+    },
+    {
+      "model": "shared_cue",
+      "parameter": "cue_strength",
+      "values": [
+        0.05,
+        0.15,
+        0.3
+      ]
+    },
+    {
+      "model": "private_rif",
+      "parameter": "rif_strength",
+      "values": [
+        0.05,
+        0.15,
+        0.3
+      ]
+    },
+    {
+      "model": "social_rif",
+      "parameter": "co_retrieval_probability",
+      "values": [
+        0.25,
+        0.5,
+        0.75
+      ]
+    }
+  ],
+  "platform": "Linux-6.1.190+-x86_64-with-glibc2.41",
+  "project": "Lucuna",
+  "python_version": "3.13.18",
+  "row_counts": {
+    "confusion_matrices": 672,
+    "intervention_effect_summary": 56,
+    "intervention_effects": 448,
+    "model_pair_distances": 252,
+    "model_predictions": 672,
+    "model_recovery_summary": 12,
+    "parameter_confusion_matrices": 576,
+    "parameter_predictions": 1152,
+    "parameter_recovery_summary": 48
+  },
+  "simulation_config_sha256": "1e84712bec132fd1b8fa5dd43469cf914caa8cc39235be7e804f63b71c59bdbb",
+  "source_sha256": "a5020998f6df994252e689b48aef995d8032829256e27b67f6555f9aa02e8ebb",
+  "started_at_utc": "2026-12-14T14:14:12.488981+00:00",
+  "test_seeds": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "train_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "version": "0.2.0"
+}
