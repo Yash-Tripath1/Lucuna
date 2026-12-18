@@ -69,6 +69,23 @@ class CliTests(unittest.TestCase):
                 self.assertEqual(main(["validate", "--config", str(path)]), 0)
             self.assertIn("Valid configuration: test", captured.getvalue())
 
+    def test_validate_recovery(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            write_config(root / "base.json")
+            recovery_path = root / "recovery.json"
+            recovery_path.write_text(json.dumps({
+                "name": "test_recovery",
+                "simulation_config": "base.json",
+                "models": ["baseline", "peer_copying"],
+                "train_seeds": [1],
+                "test_seeds": [2],
+                "observation_sets": ["agreement_endpoint"],
+            }), encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()) as captured:
+                self.assertEqual(main(["validate-recovery", "--config", str(recovery_path)]), 0)
+            self.assertIn("Valid recovery configuration: test_recovery", captured.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

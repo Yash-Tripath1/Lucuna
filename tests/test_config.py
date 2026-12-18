@@ -43,6 +43,8 @@ class ConfigTests(unittest.TestCase):
             replace(Config(), cue_category=4),
             replace(Config(), null_permutations=-1),
             replace(Config(), record_recalls="yes"),
+            replace(Config(), interventions=("mute_communication",), intervention_start=101),
+            replace(Config(), cue_size=7),
         ]
         for config in cases:
             with self.subTest(config=config):

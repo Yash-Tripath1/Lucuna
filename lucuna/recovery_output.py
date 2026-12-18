@@ -138,10 +138,10 @@ def _confusion_table(rows: list[dict[str, Any]], labels: tuple[str, ...], observ
             rate = float(row["rate"])
             intensity = int(round(180 * rate))
             color = f"rgb({232 - intensity}, {246 - intensity // 2}, {246 - intensity // 2})" if rate else "#ffffff"
-            text_color = "#ffffff" if rate >= 0.6 else "#14213d"
+            text_color = "#14213d"
             cells.append(f'<td style="background:{color};color:{text_color}">{count}<span style="color:{text_color}">{rate:.0%}</span></td>')
         body.append(f"<tr><th>{_html_escape(true_label)}</th>{''.join(cells)}</tr>")
-    return f'<div class="matrix"><h3>{_html_escape(observation_set)} | noise {_html_escape(noise)}</h3><table><thead><tr><th>True / predicted</th>{header}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
+    return f'<div class="matrix"><h3>{_html_escape(observation_set)} | noise {noise:.2f}</h3><table><thead><tr><th>True / predicted</th>{header}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
 
 
 def _top_confusions(rows: list[dict[str, Any]], observation_set: str, noise: float, limit: int = 5) -> list[dict[str, Any]]:

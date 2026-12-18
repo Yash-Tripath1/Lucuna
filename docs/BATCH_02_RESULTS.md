@@ -24,8 +24,8 @@ Chance accuracy was 1/7 (14.3%). Each row below has 56 held-out predictions: sev
 ### Interpretation
 
 - Agreement trajectory had the highest accuracy at noise 0.00 in this run. It was not uniformly better than every other set at noise 0.15.
-- Endpoint agreement did not distinguish peer copying from social RIF at noise 0.00: their matched-seed endpoint distance was zero and all eight held-out predictions for each model were ambiguous.
-- At noise 0.00, the training-set matched-seed distance between baseline and private RIF was zero for every observation set. The held-out trajectory, recall-order, and intervention classifiers tied those models for all eight seeds. This is a practical ambiguity under the tested configuration, not proof of structural non-identifiability.
+- Endpoint agreement did not distinguish peer copying from social RIF at noise 0.00: their matched-seed endpoint distance was zero and all eight held-out predictions for each model were ambiguous. In this configuration both models reach a final agreement of 1.000 by round 100, so the single endpoint value saturates; the trajectories still differ and separate the two models.
+- At noise 0.00, the training-set matched-seed distance between baseline and private RIF was zero for every observation set. The held-out trajectory, recall-order, and intervention classifiers tied those models for all eight seeds. The equivalence is exact in this configuration: with zero retrieval noise and uniform initial strengths the baseline accessibility profile is stationary, so private-RIF suppression only affects items below the fixed recall cutoff and never changes which items are recalled. Retrieval noise or item-strength variation would break the equivalence; for other model pairs, ambiguity remains practical rather than proven structural.
 - In recall-order and intervention sets, four of eight social RIF held-out samples were predicted as peer copying at both noise levels. The intervention set did not improve aggregate accuracy over recall order in this run.
 - Raw recall sequences were label-sensitive and performed worse than the trajectory classifier here. This does not show that raw recall is inherently uninformative.
 
@@ -57,6 +57,6 @@ These are descriptive matched-run differences, not causal claims about humans. T
 ## Limits and next steps
 
 - The results are conditional on the selected classifier, feature definitions, parameter grid, seeds, and intervention timing.
-- Ambiguity is practical under these settings. It does not establish universal or structural non-identifiability.
+- Ambiguity does not establish universal non-identifiability across configurations. The one exact equivalence found here, baseline versus private RIF, depends on zero retrieval noise and uniform initialization as described above.
 - The raw sequence classifier is deliberately simple and sensitive to item and agent labels.
 - Published-data validation and alternative rule-form sensitivity remain separate follow-up work.

@@ -7,7 +7,7 @@
   },
   "config_file": "configs/recovery.json",
   "config_sha256": "932e98c505893fe56d30ce78ccb85067ea054412f64f9f93b1d186ac22a82192",
-  "finished_at_utc": "2026-12-14T14:22:47.760868+00:00",
+  "finished_at_utc": "2026-12-18T12:40:14.242306+00:00",
   "interventions": [
     "none",
     "mute_communication",
@@ -106,8 +106,8 @@
     "parameter_recovery_summary": 48
   },
   "simulation_config_sha256": "1e84712bec132fd1b8fa5dd43469cf914caa8cc39235be7e804f63b71c59bdbb",
-  "source_sha256": "a5020998f6df994252e689b48aef995d8032829256e27b67f6555f9aa02e8ebb",
-  "started_at_utc": "2026-12-14T14:14:12.488981+00:00",
+  "source_sha256": "79bfcb16fe72e1a54cc78c89b1d0c31a48d235ed897a3239e2948dfbdb356bae",
+  "started_at_utc": "2026-12-18T12:31:55.726086+00:00",
   "test_seeds": [
     13,
     14,

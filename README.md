@@ -138,6 +138,7 @@ docs/
   RESEARCH_DESIGN.md
   BATCH_02_ANALYSIS_PROTOCOL.md
   BATCH_02_RESULTS.md
+  Lucuna_Beginner_Research_Guide.html
   Lucuna_Beginner_Research_Guide.pdf
 examples/
   pilot_preview_aggregate.csv
@@ -170,6 +171,10 @@ To recreate the archive:
 ```bash
 python scripts/package_release.py --output Lucuna_Batch_02.zip
 ```
+
+## License
+
+Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE).
 
 ## Reproducibility and limitations
 

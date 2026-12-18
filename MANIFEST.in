@@ -1,4 +1,4 @@
-include README.md CHANGELOG.md requirements.txt
+include README.md CHANGELOG.md requirements.txt LICENSE
 recursive-include configs *.json
 recursive-include docs *.md *.html *.pdf
 recursive-include examples *.md *.csv *.json *.html

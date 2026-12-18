@@ -7,7 +7,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-EXCLUDED_DIRS = {".git", "__pycache__", ".pytest_cache", ".venv", "venv", "build", "dist", "results", "output"}
+EXCLUDED_DIRS = {".git", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".tox", ".nox", ".venv", "venv", "build", "dist", "results", "output"}
 EXCLUDED_SUFFIXES = {".pyc", ".pyo", ".zip"}
 
 

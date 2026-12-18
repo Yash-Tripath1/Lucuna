@@ -82,7 +82,7 @@ class RecoveryTests(unittest.TestCase):
                 "train_seeds": [1, 2],
                 "test_seeds": [3],
                 "interventions": ["none", "mute_communication"],
-                "observation_sets": ["agreement_endpoint", "agreement_trajectory", "recall_order", "interventions"],
+                "observation_sets": ["agreement_endpoint", "agreement_trajectory", "recall_order", "full_recall_sequence", "interventions"],
                 "noise_levels": [0.0],
                 "parameter_grid": [{"model": "peer_copying", "parameter": "copy_strength", "values": [0.05, 0.2]}],
                 "parameter_observation_sets": ["agreement_trajectory"],
@@ -95,15 +95,24 @@ class RecoveryTests(unittest.TestCase):
             output = root / "out"
             manifest = run_recovery(config, config_path, output, mode="both", quiet=True)
             self.assertTrue((output / "model_recovery_report.html").exists())
-            self.assertEqual(manifest["row_counts"]["model_recovery_summary"], 4)
+            self.assertEqual(manifest["row_counts"]["model_recovery_summary"], 5)
             self.assertEqual(manifest["row_counts"]["parameter_recovery_summary"], 1)
-            self.assertEqual(manifest["row_counts"]["model_pair_distances"], 4)
+            self.assertEqual(manifest["row_counts"]["model_pair_distances"], 5)
             self.assertEqual(manifest["row_counts"]["intervention_effects"], 2)
             self.assertEqual(manifest["row_counts"]["intervention_effect_summary"], 2)
+            self.assertEqual(manifest["row_counts"]["parameter_confusion_matrices"], 6)
             self.assertTrue((output / "model_pair_distances.csv").exists())
             with (output / "model_predictions.csv").open(newline="") as handle:
                 rows = list(csv.DictReader(handle))
-            self.assertEqual(len(rows), 8)
+            self.assertEqual(len(rows), 10)
+            sequence_rows = [row for row in rows if row["observation_set"] == "full_recall_sequence"]
+            self.assertEqual(len(sequence_rows), 2)
+            with (output / "model_pair_distances.csv").open(newline="") as handle:
+                pairs = list(csv.DictReader(handle))
+            self.assertTrue(all(row["method"] in {"standardized_rms", "matched_seed_hamming"} for row in pairs))
+            self.assertTrue(all(row["seed_count"] == "2" for row in pairs))
+            feature_names = json.loads((output / "feature_names.json").read_text(encoding="utf-8"))
+            self.assertEqual(feature_names["models"]["full_recall_sequence"], {"type": "categorical", "length": 24})
             with (output / "intervention_effects.csv").open(newline="") as handle:
                 effects = list(csv.DictReader(handle))
             self.assertEqual({row["seed"] for row in effects}, {"3"})
